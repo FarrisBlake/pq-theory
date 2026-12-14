@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3/T5.4: RS(29,4) Legendre word has agreement 14 exactly twice and no agreement 8-13",
+  "claim": "For the full-length Reed-Solomon code RS(29,4) over F_29 (polynomials of degree < 4 evaluated at all 29 field points) and the Legendre received word w(x) = x^14, Contribution.result proves in Lean 4.36.0: a codeword polynomial f has agreement at least 8 with w if and only if f = 1 or f = -1; both constant codewords have agreement exactly 14 (the quadratic-residue and non-residue halves); every codeword has agreement at most 7 or exactly 14, so agreements 8,9,10,11,12,13 are all empty; and agreement at least 6 is attained, e.g. by 2x^3+26x^2+x (agreeing at 0, 8, 10, 20, 22, 27). The Johnson agreement threshold here is sqrt(29*3) = sqrt(87), about 9.33, so the empty band starts strictly below the Johnson radius (agreement 8 and 9) and extends through it: the list at agreement >= 8 has size exactly 2, while no codeword sits in the intermediate band. Proof: x^14 takes only values 0 (at x=0), 1 and -1 on F_29; agreement points with value 1 are roots of f-1 and those with value -1 are roots of f+1, each at most 3 unless f is the corresponding constant, plus the single point x=0, giving at most 3+3+1 = 7 for non-constant f.",
+  "novelty": "Checked 2026-12-13 against all 172 open pq-theory PRs against research and the 232 credited submission records on the research branch: no RS(29,4) result and no Legendre-word gap at these parameters. Closest prior art is the open RS(13,4) Legendre-word spectrum (PR #457, list of 6 below Johnson) and the open dimension-two Legendre-word spectrum (PR #53); neither states the RS(29,4) band emptiness, the exact two-element list at agreement >= 8, or the below-Johnson start of the gap at agreement 8. Credited RS instance results cover other parameters (e.g. RS(19,3), RS(23,3), RS(19,4) affine-plane seeds, RS(31,3)); the (29,4) Legendre centre is unoccupied. The argument is the elementary root bound applied to f-1 and f+1, formalized here for this finite instance; no new general proximity-gap theorem is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/457",
+      "relationship": "Open RS(13,4) Legendre word exact list of 6 below Johnson with full agreement spectrum. Different field, dimension and centre behaviour; not a dependency and no proof material reused."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/53",
+      "relationship": "Open Legendre word versus dimension-two Reed-Solomon code exact agreement spectrum and list cliff. Dimension two only; the present degree-<4 band argument and parameters are distinct."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/590",
+      "relationship": "Open RS(5,2) full profile census illustrating the track's finite-instance T5.3/T5.4 pattern. No overlap in parameters or method."
+    }
+  ],
+  "research_direction": "Summit T5 proximity gaps: finite small-field Reed-Solomon list/agreement thresholds below and through the Johnson radius (T5.3/T5.4)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction",
+        "relationship": "Standard definition of the Reed-Solomon code as evaluations of low-degree polynomials and of list decoding agreement; the finite instance and proof here are the contributor's.",
+        "priority_evidence": "The evaluation-code definition and agreement/list-decoding framing are textbook; no priority for the RS(29,4) Legendre band statement is claimed from this source.",
+        "authors": [
+          "Wikipedia contributors"
+        ]
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Legendre_symbol",
+        "title": "Legendre symbol",
+        "relationship": "Euler criterion: x^((p-1)/2) is 0, 1 or -1 according as x is 0, a quadratic residue or a non-residue; here p = 29 so the exponent is 14.",
+        "priority_evidence": "Euler's criterion is classical; the Lean proof derives x^14 = 0, 1 or -1 from Fermat's little theorem (FiniteField.pow_card_sub_one_eq_one) and factoring (x^14-1)(x^14+1)=0, rather than importing a Legendre-symbol library result.",
+        "authors": [
+          "Wikipedia contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Prior-art search on 2026-12-13: listed all 172 open PRs against pq-theory research and all 232 credited submission titles on the research branch, and searched both sets for RS(29,4), Legendre and monomial agreement spectra. The (29,4) Legendre instance was absent; closest items are open PRs #457 and #53. The spectrum was first computed by exact enumeration in Python (agreement counts: 14 appears twice, 8-13 never, 6 attained), then proved algebraically by the f-1/f+1 root bound so the Lean proof needs no large decide over codewords."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs29-legendre-gap.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs29-legendre-gap.json --lean, or hosted pnp preflight on the PR; the bundle is self-contained Mathlib-only Lean with no credited dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8946B6D516128148600D31FDdE95A368A8700E65",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Contributor computed the RS(29,4) Legendre agreement spectrum by exact enumeration, identified the empty 8-13 band and the f-1/f+1 root-bound proof, wrote the self-contained Lean formalization, and checked open and credited pq-theory records for duplication. AI assistance was used for search, enumeration and drafting; the theorem statement and proof were reviewed by the contributor."
+  },
+  "limitations": "One finite instance only: RS(29,4) with the Legendre centre x^14. It does not prove a general proximity-gap or correlated-agreement theorem, does not determine the full agreement spectrum (agreements 0-7 are not counted; agreement 7 is in fact empty by enumeration but the root-bound proof only excludes 8-13), and does not bound lists for other received words, dimensions or fields. The Johnson comparison uses the standard sqrt(n(k-1)) agreement threshold as framing, not as a formalized statement."
+}
